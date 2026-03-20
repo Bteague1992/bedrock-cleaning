@@ -55,14 +55,14 @@ export const SERVICES: Service[] = [
     icon: "Store",
     href: "/services/commercial-cleaning",
   },
-  {
-    slug: "floor-care",
-    title: "Floor Care",
-    description:
-      "Professional floor care including stripping, waxing, buffing, and carpet cleaning to keep your floors looking their best year-round.",
-    icon: "Layers",
-    href: "/services/floor-care",
-  },
+  // {
+  //   slug: "floor-care",
+  //   title: "Floor Care",
+  //   description:
+  //     "Professional floor care including stripping, waxing, buffing, and carpet cleaning to keep your floors looking their best year-round.",
+  //   icon: "Layers",
+  //   href: "/services/floor-care",
+  // },
 ];
 
 export const LOCATIONS: Location[] = [
