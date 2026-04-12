@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Phone, Mail, Clock, MapPin } from "lucide-react"
-import { BUSINESS, SERVICES, LOCATIONS } from "@/lib/constants"
+import { BUSINESS, SERVICES, LOCATIONS, NAV_LINKS } from "@/lib/constants"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -103,30 +103,16 @@ export function Footer() {
               Company
             </h3>
             <ul className="space-y-2 mb-6">
-              <li>
-                <Link
-                  href="/"
-                  className="text-sm text-[#d1d1d1] hover:text-[#e07a30] transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-sm text-[#d1d1d1] hover:text-[#e07a30] transition-colors"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-sm text-[#d1d1d1] hover:text-[#e07a30] transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-[#d1d1d1] hover:text-[#e07a30] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href="/contact"

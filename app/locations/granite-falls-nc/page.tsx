@@ -85,6 +85,9 @@ export default function GraniteFallsPage() {
                 periodic deep cleaning. We&apos;re flexible, local, and committed to the
                 quality of our work.
               </p>
+              <h3 className="font-[family-name:var(--font-barlow-condensed)] text-xl font-bold text-[#2a2a2a]">
+                Why Granite Falls Businesses Choose Bedrock
+              </h3>
               <ul className="space-y-3">
                 {[
                   "Serving Granite Falls and surrounding Caldwell County areas",
@@ -117,6 +120,20 @@ export default function GraniteFallsPage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="granite-falls-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="granite-falls-areas-heading" className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3">
+            Coverage Area from Granite Falls
+          </h2>
+          <p className="text-[#6b6b6b] text-sm">
+            From Granite Falls we serve{" "}
+            <Link href="/locations/lenoir-nc" className="text-[#e07a30] hover:underline">Lenoir</Link>,{" "}
+            <Link href="/locations/hickory-nc" className="text-[#e07a30] hover:underline">Hickory</Link>,
+            and businesses throughout Caldwell County and the surrounding foothills region.
+          </p>
         </div>
       </section>
 

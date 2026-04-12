@@ -85,6 +85,9 @@ export default function LincolntonPage() {
                 Bedrock delivers results you can count on in Lincolnton and throughout
                 Lincoln County.
               </p>
+              <h3 className="font-[family-name:var(--font-barlow-condensed)] text-xl font-bold text-[#2a2a2a]">
+                Why Lincolnton Businesses Choose Bedrock
+              </h3>
               <ul className="space-y-3">
                 {[
                   "Serving Lincolnton and all of Lincoln County",
@@ -117,6 +120,20 @@ export default function LincolntonPage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="lincolnton-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="lincolnton-areas-heading" className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3">
+            Coverage Area from Lincolnton
+          </h2>
+          <p className="text-[#6b6b6b] text-sm">
+            From Lincolnton we serve{" "}
+            <Link href="/locations/vale-nc" className="text-[#e07a30] hover:underline">Vale</Link>,{" "}
+            <Link href="/locations/conover-nc" className="text-[#e07a30] hover:underline">Conover</Link>,
+            and businesses throughout Lincoln County and into the surrounding Catawba County foothills.
+          </p>
         </div>
       </section>
 

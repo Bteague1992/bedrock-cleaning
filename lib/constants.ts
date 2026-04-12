@@ -165,6 +165,12 @@ export const FAQS: FAQItem[] = [
   },
 ];
 
+export const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const
+
 export const SQUARE_FOOTAGE_OPTIONS = [
   { value: "under-1000", label: "Under 1,000 sq ft" },
   { value: "1000-2500", label: "1,000 – 2,500 sq ft" },

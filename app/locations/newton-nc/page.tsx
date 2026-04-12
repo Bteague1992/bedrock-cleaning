@@ -84,6 +84,9 @@ export default function NewtonPage() {
                 type of business in Newton — from the healthcare providers near CVMC to
                 professional offices along North Main Avenue and throughout the city.
               </p>
+              <h3 className="font-[family-name:var(--font-barlow-condensed)] text-xl font-bold text-[#2a2a2a]">
+                Why Newton Businesses Choose Bedrock
+              </h3>
               <ul className="space-y-3">
                 {[
                   "Serving Newton and all of Catawba County",
@@ -116,6 +119,20 @@ export default function NewtonPage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="newton-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="newton-areas-heading" className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3">
+            Coverage Area from Newton
+          </h2>
+          <p className="text-[#6b6b6b] text-sm">
+            From Newton we serve{" "}
+            <Link href="/locations/conover-nc" className="text-[#e07a30] hover:underline">Conover</Link>,{" "}
+            <Link href="/locations/hickory-nc" className="text-[#e07a30] hover:underline">Hickory</Link>,
+            and surrounding communities throughout Catawba County.
+          </p>
         </div>
       </section>
 

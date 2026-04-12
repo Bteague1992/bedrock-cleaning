@@ -3,9 +3,43 @@ import nodemailer from "nodemailer"
 import { contactFormSchema } from "@/lib/schema"
 import { BUSINESS } from "@/lib/constants"
 
+// Simple in-memory rate limiter (resets on server restart; sufficient for a low-traffic contact form)
+const ipRequests = new Map<string, { count: number; windowStart: number }>()
+const RATE_LIMIT_WINDOW = 60_000 // 1 minute
+const RATE_LIMIT_MAX = 5 // 5 submissions per minute per IP
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const record = ipRequests.get(ip)
+  if (!record || now - record.windowStart > RATE_LIMIT_WINDOW) {
+    ipRequests.set(ip, { count: 1, windowStart: now })
+    return false
+  }
+  if (record.count >= RATE_LIMIT_MAX) return true
+  record.count++
+  return false
+}
+
 export async function POST(request: NextRequest) {
   try {
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown"
+
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      )
+    }
+
     const body = await request.json()
+
+    // Honeypot: bots fill in hidden fields, humans don't
+    if (body._honey) {
+      return NextResponse.json({ success: true }, { status: 200 })
+    }
+
     const parsed = contactFormSchema.safeParse(body)
 
     if (!parsed.success) {

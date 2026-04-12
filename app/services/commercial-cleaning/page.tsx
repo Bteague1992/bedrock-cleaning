@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { StructuredData } from "@/components/seo/StructuredData"
 import { getServiceSchema, getBreadcrumbSchema } from "@/lib/structured-data"
-import { BUSINESS } from "@/lib/constants"
+import { BUSINESS, LOCATIONS } from "@/lib/constants"
 import { Store, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Commercial Cleaning Services in Hickory & Morganton NC",
@@ -98,6 +99,33 @@ export default function CommercialCleaningPage() {
               <li key={type} className="flex items-center gap-2.5 bg-white border border-[#d1d1d1] rounded-md px-4 py-3">
                 <CheckCircle2 className="h-4 w-4 text-[#e07a30] shrink-0" aria-hidden="true" />
                 <span className="text-sm font-medium text-[#2a2a2a]">{type}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Service Areas */}
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="commercial-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2
+            id="commercial-areas-heading"
+            className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3"
+          >
+            Commercial Cleaning Service Areas
+          </h2>
+          <p className="text-[#6b6b6b] text-sm mb-4">
+            We serve businesses of all types throughout the Western NC foothills region.
+          </p>
+          <ul className="flex flex-wrap gap-2" role="list">
+            {LOCATIONS.map((location) => (
+              <li key={location.slug}>
+                <Link
+                  href={location.href}
+                  className="inline-flex items-center px-3 py-1.5 bg-white border border-[#d1d1d1] rounded-md text-sm text-[#2a2a2a] hover:border-[#e07a30] hover:text-[#e07a30] transition-colors"
+                >
+                  {location.city}, {location.state}
+                </Link>
               </li>
             ))}
           </ul>

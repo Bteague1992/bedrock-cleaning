@@ -85,6 +85,9 @@ export default function ValePage() {
                 practice, or any other type of commercial facility in or near Vale,
                 we can build a cleaning plan that works for you.
               </p>
+              <h3 className="font-[family-name:var(--font-barlow-condensed)] text-xl font-bold text-[#2a2a2a]">
+                Why Vale Area Businesses Choose Bedrock
+              </h3>
               <ul className="space-y-3">
                 {[
                   "Serving Vale and Lincoln County businesses of all sizes",
@@ -117,6 +120,20 @@ export default function ValePage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="vale-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="vale-areas-heading" className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3">
+            Coverage Area from Vale
+          </h2>
+          <p className="text-[#6b6b6b] text-sm">
+            From Vale we serve{" "}
+            <Link href="/locations/lincolnton-nc" className="text-[#e07a30] hover:underline">Lincolnton</Link>,{" "}
+            <Link href="/locations/conover-nc" className="text-[#e07a30] hover:underline">Conover</Link>,
+            and surrounding communities in Lincoln and Catawba counties.
+          </p>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react"
@@ -16,6 +16,7 @@ type SubmitStatus = "idle" | "loading" | "success" | "error"
 export function QuoteForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle")
   const [errorMessage, setErrorMessage] = useState("")
+  const honeyRef = useRef<HTMLInputElement>(null)
 
   const {
     register,
@@ -45,7 +46,7 @@ export function QuoteForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, _honey: honeyRef.current?.value ?? "" }),
       })
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
@@ -95,6 +96,16 @@ export function QuoteForm() {
       aria-label="Quote request form"
       className="space-y-5"
     >
+      {/* Honeypot field — hidden from real users, bots fill it in */}
+      <input
+        ref={honeyRef}
+        type="text"
+        name="_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] opacity-0 pointer-events-none"
+      />
       {status === "error" && (
         <div
           role="alert"

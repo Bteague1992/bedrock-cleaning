@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, Phone, X, ChevronDown } from "lucide-react";
+import { Menu, Phone, ChevronDown } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -13,12 +13,6 @@ import { Button } from "@/components/ui/button";
 import { BUSINESS, SERVICES, LOCATIONS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,6 +25,27 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  function handleDropdownKeyDown(
+    e: React.KeyboardEvent,
+    setter: (v: boolean) => void,
+    current: boolean
+  ) {
+    if (e.key === "Escape") setter(false);
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setter(!current);
+    }
+  }
+
+  function handleDropdownBlur(
+    e: React.FocusEvent,
+    setter: (v: boolean) => void
+  ) {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+      setter(false);
+    }
+  }
 
   return (
     <header
@@ -63,18 +78,13 @@ export function Header() {
             className="flex items-center justify-center"
             aria-label="Bedrock Commercial Cleaning - Home"
           >
-            {/* <span className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-extrabold tracking-tight text-[#2a2a2a] uppercase">
-              BEDROCK
-            </span>
-            <span className="font-[family-name:var(--font-barlow-condensed)] text-xs font-semibold tracking-widest text-[#e07a30] uppercase">
-              Commercial Cleaning
-            </span> */}
             <Image
               src="/images/bedrock-commercial-cleaning-logo.png"
               alt="Bedrock Commercial Cleaning Logo"
-              width="350"
-              height="200"
+              width={350}
+              height={200}
               className="w-[350px] h-auto"
+              priority
             />
           </Link>
 
@@ -91,13 +101,18 @@ export function Header() {
             </Link>
 
             {/* Services Dropdown */}
-            <div className="relative group">
+            <div
+              className="relative"
+              onBlur={(e) => handleDropdownBlur(e, setServicesOpen)}
+            >
               <button
                 className="flex items-center gap-1 px-3 py-2 text-sm font-semibold text-[#2a2a2a] hover:text-[#e07a30] transition-colors rounded-md hover:bg-[#f4f4f4]"
-                aria-haspopup="true"
+                aria-haspopup="menu"
                 aria-expanded={servicesOpen}
                 onMouseEnter={() => setServicesOpen(true)}
                 onMouseLeave={() => setServicesOpen(false)}
+                onFocus={() => setServicesOpen(true)}
+                onKeyDown={(e) => handleDropdownKeyDown(e, setServicesOpen, servicesOpen)}
               >
                 Services
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -115,6 +130,7 @@ export function Header() {
                   href="/services"
                   className="block px-4 py-2 text-sm font-semibold text-[#e07a30] hover:bg-[#f4f4f4]"
                   role="menuitem"
+                  onClick={() => setServicesOpen(false)}
                 >
                   All Services
                 </Link>
@@ -125,6 +141,7 @@ export function Header() {
                     href={service.href}
                     className="block px-4 py-2 text-sm text-[#2a2a2a] hover:bg-[#f4f4f4] hover:text-[#e07a30]"
                     role="menuitem"
+                    onClick={() => setServicesOpen(false)}
                   >
                     {service.title}
                   </Link>
@@ -133,13 +150,18 @@ export function Header() {
             </div>
 
             {/* Locations Dropdown */}
-            <div className="relative group">
+            <div
+              className="relative"
+              onBlur={(e) => handleDropdownBlur(e, setLocationsOpen)}
+            >
               <button
                 className="flex items-center gap-1 px-3 py-2 text-sm font-semibold text-[#2a2a2a] hover:text-[#e07a30] transition-colors rounded-md hover:bg-[#f4f4f4]"
-                aria-haspopup="true"
+                aria-haspopup="menu"
                 aria-expanded={locationsOpen}
                 onMouseEnter={() => setLocationsOpen(true)}
                 onMouseLeave={() => setLocationsOpen(false)}
+                onFocus={() => setLocationsOpen(true)}
+                onKeyDown={(e) => handleDropdownKeyDown(e, setLocationsOpen, locationsOpen)}
               >
                 Locations
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,6 +181,7 @@ export function Header() {
                     href={location.href}
                     className="block px-4 py-2 text-sm text-[#2a2a2a] hover:bg-[#f4f4f4] hover:text-[#e07a30]"
                     role="menuitem"
+                    onClick={() => setLocationsOpen(false)}
                   >
                     {location.city}, {location.state}
                   </Link>

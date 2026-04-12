@@ -85,6 +85,9 @@ export default function ConoverPage() {
                 locally operated team provides the personalized service and consistency
                 that national cleaning franchises simply can&apos;t match.
               </p>
+              <h3 className="font-[family-name:var(--font-barlow-condensed)] text-xl font-bold text-[#2a2a2a]">
+                Why Conover Businesses Choose Bedrock
+              </h3>
               <ul className="space-y-3">
                 {[
                   "Serving Conover and central Catawba County businesses",
@@ -117,6 +120,20 @@ export default function ConoverPage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className="py-10 bg-[#f4f4f4]" aria-labelledby="conover-areas-heading">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 id="conover-areas-heading" className="font-[family-name:var(--font-barlow-condensed)] text-2xl font-bold text-[#2a2a2a] mb-3">
+            Coverage Area from Conover
+          </h2>
+          <p className="text-[#6b6b6b] text-sm">
+            From Conover we serve{" "}
+            <Link href="/locations/newton-nc" className="text-[#e07a30] hover:underline">Newton</Link>,{" "}
+            <Link href="/locations/hickory-nc" className="text-[#e07a30] hover:underline">Hickory</Link>,
+            and businesses throughout central Catawba County.
+          </p>
         </div>
       </section>
 
